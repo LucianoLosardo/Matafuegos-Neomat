@@ -31,7 +31,9 @@ export function Login() {
     <div className="login-page">
       <div className="login-card">
         <div className="login-header">
-          <div className="login-logo">N</div>
+          <div className="login-logo">
+          
+          </div>
           <h1>Neomat</h1>
           <p>Sistema de gestión de matafuegos</p>
         </div>

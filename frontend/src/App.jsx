@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Login } from './pages/Login';
-import './App.css'
+import EstadoCarga from './components/EstadoCarga.jsx'
+import './App.css';
 
 function App() {
 
@@ -10,6 +11,7 @@ function App() {
           {/*Ruta publica*/}
           <Route path="/login" element={<Login />} />
 
+          <Route path="*" element={<div className="contenedor seccion"><EstadoCarga tipo="vacio" mensaje="Página no encontrada." /></div>} />
         </Routes>
 
      </main>
