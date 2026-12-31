@@ -1,0 +1,106 @@
+.lista-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.lista-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lista-card__titulo {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lista-card__action a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.lista-card__action a:hover {
+  text-decoration: underline;
+}
+
+.lista-card__vacio {
+  margin: 0;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.lista-card__tabla-wrapper {
+  overflow-x: auto;
+}
+
+.lista-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.lista-tabla th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lista-tabla td {
+  padding: 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.lista-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lista-tabla tbody tr:hover {
+  background-color: var(--bg-app);
+}
+
+/* Badges reutilizables para estados */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge--activo,
+.badge--enviada,
+.badge--pagado {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge--pendiente,
+.badge--en_taller {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge--vencido,
+.badge--error,
+.badge--baja {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}

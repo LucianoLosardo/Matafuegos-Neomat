@@ -116,3 +116,22 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+.login-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  background-color: #000000; /* Igualamos al fondo negro exacto de tu PNG para que no se note el corte */
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.login-logo img {
+  max-width: 220px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}

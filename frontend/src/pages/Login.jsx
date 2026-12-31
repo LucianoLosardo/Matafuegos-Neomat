@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Login.css';
+import logoNeomat from '../assets/logo_neomat.png';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -9,8 +10,14 @@ export function Login() {
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
 
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/', { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,9 +25,11 @@ export function Login() {
     setCargando(true);
 
     try {
-      await login(email, password);
+      const res = await login(email, password);
+      console.log('Login OK:', res);
       navigate('/', { replace: true });
     } catch (err) {
+      console.error('Login ERROR:', err);
       setError(err.message || 'No se pudo conectar con el servidor');
     } finally {
       setCargando(false);
@@ -32,9 +41,8 @@ export function Login() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">
-          
+            <img src={logoNeomat} alt="Logo Neomat" />
           </div>
-          <h1>Neomat</h1>
           <p>Sistema de gestión de matafuegos</p>
         </div>
 

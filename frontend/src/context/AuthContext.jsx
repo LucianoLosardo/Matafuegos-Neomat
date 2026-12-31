@@ -56,8 +56,9 @@ export function AuthProvider({ children }) {
   }, []);
 
  const valor = {
-    usuario: sesion?.user ?? null,
+    usuario: sesion?.usuario ?? null,
     token: sesion?.token ?? null,
+    isAuthenticated: Boolean(sesion?.token && sesion?.usuario),
     sesion,
     login,
     logout,
