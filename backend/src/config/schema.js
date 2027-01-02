@@ -9,3 +9,13 @@ export const usuarios = pgTable('usuarios', {
   activo: boolean('activo').notNull().default(true),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+export const clientes = pgTable('clientes', {
+  id: serial('id').primaryKey(),
+  razon_social: varchar('razon_social', { length: 150 }),
+  cuit: varchar('cuit', { length: 20 }),
+  direccion: varchar('direccion', { length: 255 }),
+  telefono: varchar('telefono', { length: 50 }),
+  email: varchar('email', { length: 150 }),
+  created_at: timestamp('created_at').defaultNow(),
+});

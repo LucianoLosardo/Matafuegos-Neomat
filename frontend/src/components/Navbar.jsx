@@ -20,9 +20,6 @@ function Navbar() {
       <div className="contenedor navbar__inner">
         <Link to="/" className="navbar__marca" aria-label="Ir a inicio">
            <img src={logoNeomat} alt="Logo Neomat" />
-          <span>
-            <strong>Neomat</strong>
-          </span>
         </Link>
 
         <nav aria-label="Menú principal" className="navbar__enlaces">

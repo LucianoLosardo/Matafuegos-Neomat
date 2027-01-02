@@ -61,7 +61,44 @@ function enviar(ruta, method, datos) {
   });
 }
 
+// USUARIOS
 // POST /api/usuarios/login 
 export function iniciarSesion(credenciales) {
   return enviar('/usuarios/login', 'POST', credenciales);
+}
+
+export function obtenerUsuarios() {
+  return pedir('/usuarios');
+}
+
+export function crearUsuario(datos) {
+  return pedir('/usuarios', {
+    method: 'POST',
+    body: JSON.stringify(datos),
+  });
+}
+
+//CLIENTES
+export function obtenerClientes() {
+  return pedir('/clientes');
+}
+
+export function crearCliente(datos) {
+  return pedir('/clientes', {
+    method: 'POST',
+    body: JSON.stringify(datos),
+  });
+}
+
+export function actualizarCliente(id, datos) {
+  return pedir(`/clientes/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(datos),
+  });
+}
+
+export function eliminarCliente(id) {
+  return pedir(`/clientes/${id}`, {
+    method: 'DELETE',
+  });
 }
